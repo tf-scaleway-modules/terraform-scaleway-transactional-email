@@ -32,8 +32,8 @@ A Terraform/OpenTofu module for Scaleway Transactional Email (TEM) of one sendin
 
 ```hcl
 module "transactional_email" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/transactional-email/scaleway"
+  version = "~> 1.0"
   domain_name = "mail.example.com"
   accept_tos  = true
 }
@@ -48,8 +48,8 @@ output "dns_records" {
 
 ```hcl
 module "transactional_email" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/transactional-email/scaleway"
+  version = "~> 1.0"
   domain_name = "mail.example.com"
   accept_tos  = true
   dns         = { mode = "records", zone = "example.com" }
@@ -63,8 +63,8 @@ Use a sub-domain of the zone: the apex needs `dns.allow_apex = true` and an SPF 
 
 ```hcl
 module "transactional_email" {
-  source = "git::https://github.com/tf-scaleway-modules/terraform-scaleway-transactional-email.git?ref=v1.0.0"
-
+  source  = "tf-scaleway-modules/transactional-email/scaleway"
+  version = "~> 1.0"
   project_id  = var.project_id
   domain_name = "mail.example.com"
   accept_tos  = true
