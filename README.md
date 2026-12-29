@@ -124,14 +124,14 @@ See [TESTING.md](TESTING.md): `mise run test` (unit), `mise run test-integration
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.11.0 |
 | <a name="requirement_scaleway"></a> [scaleway](#requirement\_scaleway) | ~> 2.93 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_scaleway"></a> [scaleway](#provider\_scaleway) | ~> 2.93 |
 
 ## Modules
@@ -141,7 +141,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [scaleway_domain_record.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/domain_record) | resource |
 | [scaleway_iam_api_key.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/iam_api_key) | resource |
 | [scaleway_iam_application.this](https://registry.terraform.io/providers/scaleway/scaleway/latest/docs/resources/iam_application) | resource |
@@ -154,7 +154,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_accept_tos"></a> [accept\_tos](#input\_accept\_tos) | Explicit acceptance of the Scaleway Terms of Service for Transactional Email. Must be `true`; there is no default on purpose. | `bool` | n/a | yes |
 | <a name="input_blocked_emails"></a> [blocked\_emails](#input\_blocked\_emails) | Addresses blocked for the domain, keyed by a name. `type` is `mailbox_full` or `mailbox_not_found`; `reason` defaults to `manual_block`. Entries cannot be updated: any change replaces that entry. The addresses are personal data and land in state. | <pre>map(object({<br/>    email  = string<br/>    type   = string<br/>    reason = optional(string, "manual_block")<br/>  }))</pre> | `{}` | no |
 | <a name="input_dns"></a> [dns](#input\_dns) | How the DNS records of the domain (SPF, DKIM, DMARC, optional MX) are provided. `mode`:<br/>`external` (default) creates nothing and lists the records in the `dns_records` output for your DNS provider; `records` creates them in the Scaleway DNS zone `zone`; `autoconfig` lets Scaleway write them in its own zone (needs a zone managed by Scaleway; not verified against a real zone by this module's tests).<br/>`ttl` (60-2592000, default 3600). `mx` (default false) adds the Scaleway blackhole MX at the domain: leave it off for a domain that receives mail. `allow_apex` (default false) allows `domain_name` to equal `zone` in `records` mode; a second SPF record at an apex that already has one breaks the SPF of the whole zone. `dmarc_record` replaces the default DMARC value `v=DMARC1; p=quarantine` (`records` and `external`); `p=none` only monitors and is flagged by the `dmarc_policy` check.<br/>Removing a record or changing `zone` replaces it. Moving from `records` to `autoconfig` while the records exist makes Scaleway and Terraform own the same names: destroy the records first. Destroying the module deletes the records it created, but never the ones you published yourself. | <pre>object({<br/>    mode         = optional(string, "external")<br/>    zone         = optional(string)<br/>    ttl          = optional(number, 3600)<br/>    mx           = optional(bool, false)<br/>    allow_apex   = optional(bool, false)<br/>    dmarc_record = optional(string)<br/>  })</pre> | `{}` | no |
@@ -169,7 +169,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_blocked_list_ids"></a> [blocked\_list\_ids](#output\_blocked\_list\_ids) | The IDs of the blocked list entries, keyed like the `blocked_emails` input. |
 | <a name="output_dns_record_ids"></a> [dns\_record\_ids](#output\_dns\_record\_ids) | The IDs of the DNS records created by the module, keyed like `dns_records`; empty unless `dns.mode = "records"`. |
 | <a name="output_dns_records"></a> [dns\_records](#output\_dns\_records) | The DNS records of the domain, the same set in every mode (`spf`, `dkim`, `dmarc`, and `mx` with `dns.mx`): fully qualified `name`, `type`, `value`, `priority` (MX only) and `ttl`. Publish them at your DNS provider with `dns.mode = "external"`. Public DNS data, not secret. |
